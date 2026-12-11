@@ -3,7 +3,7 @@
   const $ = (s) => document.querySelector(s);
   const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   const msg = $('#gmsg'), form = $('#gform'), err = $('#gerr');
-  let man;
+  let man, files = {};
   try {
     man = await (await fetch('data/manifest.json', { cache: 'no-cache' })).json();
   } catch (e) {
@@ -39,7 +39,7 @@
     if (!pass) return null;
     try {
       const key = await derive(pass);
-      await (await open('k.bin', key)).text();
+      files = (await (await open('k.bin', key)).json()).files;
       return key;
     } catch (e) { return null; }
   }
@@ -64,7 +64,7 @@
   window.SM = {
     pass, man,
     hashParams,
-    load: async (name) => (await open(man.files[name].f, key)).json(),
+    load: async (name) => (await open(files[name].f, key)).json(),
   };
   try {
     const app = await (await open(man.app, key)).json();
