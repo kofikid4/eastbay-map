@@ -52,6 +52,7 @@
   if (!key) {
     msg.style.display = 'none'; form.style.display = 'flex';
     key = await new Promise((res) => {
+      window.addEventListener('hashchange', async () => { const p = hashParams().k, k = await attempt(p); if (k) { pass = p; res(k); } });
       form.addEventListener('submit', async (ev) => {
         ev.preventDefault(); err.textContent = '';
         const p = $('#gpass').value.trim(), k = await attempt(p);
